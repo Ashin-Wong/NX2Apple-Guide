@@ -65,13 +65,13 @@
 
 ## 1. 安装 NX2apple
 
-1. 打开原作者仓库 **https://github.com/LNPANDY/NX2Apple**，在 Releases 里下载 `NX2Apple-windows-x64.zip`（约 219.33 MB）。
+1. 打开原作者仓库 **https://github.com/LNPANDY/NX2Apple**，在 Releases 里下载 `NX2Apple-windows-x64.zip`（约 219 MB）。
 2. 官网在这：**https://lnpandy.github.io/NX2Apple/**，页面上的 **Windows (x64)** 就是下载入口。
 3. 解压到固定目录，比如 `E:\NX2Apple`（路径别带中文和空格，省事）。
 4. 双击运行，能看到主界面就算装好了。
 
-![NX2Apple 官网首页：红框处选 Windows (x64)](https://aka.doubaocdn.com/s/H4USeBdVkM)
-![下载得到的压缩包](https://aka.doubaocdn.com/s/8ww1qQqrCp)
+![官网首页：红框处选 Windows (x64)](https://aka.doubaocdn.com/s/Jk1JWm1RGu)
+![下载得到的压缩包](https://aka.doubaocdn.com/s/Tu0HxjHWha)
 
 > **提示**：GitHub 进不去是常事，先挂 Watt Toolkit（https://steampp.net）再试，顺手清一下浏览器缓存。
 
@@ -84,7 +84,7 @@
 - 大部分依赖会自动装好，**只有 Metal Toolchain 报错是正常的**，属于预期现象。
 - 报 `metal.exe / metallib.exe not found` 不用慌，按下面的子节单独处理。
 
-![Metal Toolchain 报错与「选择 zip / 文件夹」界面](https://aka.doubaocdn.com/s/qTY1rQQp3q)
+![Metal Toolchain 报错与「选择 zip / 文件夹」界面](https://aka.doubaocdn.com/s/2l31KDYWHX)
 
 ### Metal Toolchain 配置
 
@@ -125,8 +125,8 @@ AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用
 3. 点「添加账号」，用第 2 步注册的 Apple 账号登录。
 4. 登录成功会显示团队 / 证书信息，说明签名通道已经打通。
 
-![Impactor 主界面：语言设置与添加账号入口](https://aka.doubaocdn.com/s/RkshRRf0eW)
-![Impactor 登录后的团队 / 证书信息](https://aka.doubaocdn.com/s/OYIDWSe1l3)
+![Impactor 主界面：语言设置与添加账号入口](https://aka.doubaocdn.com/s/LNOAQvnA5i)
+![Impactor 登录后的团队 / 证书信息](https://aka.doubaocdn.com/s/whhkEqIzwS)
 
 ### 连接设备并登录
 
@@ -146,9 +146,9 @@ AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用
 3. 把 `.app` 拖进 Impactor 的安装区域。
 4. 进度条走完，iPad 桌面就会出现 NX2apple 图标。
 
-![NX2apple 构建页「导出 IPA」区域](https://aka.doubaocdn.com/s/PU4eMSH6C3)
-![导出的 NX2Apple.app 文件](https://aka.doubaocdn.com/s/T9TtUf9O8s)
-![把 app 拖进 Impactor 安装区](https://aka.doubaocdn.com/s/vpXS2Otcs0)
+![构建页「导出 IPA」区域](https://aka.doubaocdn.com/s/nJ6vP03CoV)
+![导出的 NX2Apple.app 文件](https://aka.doubaocdn.com/s/VmEyAcDfnX)
+![把 app 拖进 Impactor 安装区](https://aka.doubaocdn.com/s/EjopxfAgBE)
 
 > **重要**：免费 Apple 账号签的 App **7 天到期**。到期打不开就回第 5 步重新登录、重新签一次，游戏存档不会丢。
 
@@ -170,7 +170,7 @@ AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用
 1. iPad 打开「文件」App → 进入 NX2apple 目录 → 找到 `games` / `Documents` 文件夹。
 2. 用构建页的「发送游戏数据」走局域网无线传输（比数据线稳），把整个游戏文件夹拷进去，保持目录结构不变。
 
-![构建页「发送游戏数据」与无线传输说明](https://aka.doubaocdn.com/s/jGr1V5LG0m)
+![构建页「发送游戏数据」与无线传输说明](https://aka.doubaocdn.com/s/owVaVP1EAG)
 
 > **提示**：传输大文件前先关掉 iPad 的省电模式；传完在「文件」App 里核对文件数量是否对得上。
 
@@ -182,7 +182,7 @@ AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用
 2. 在列表里选中刚导入的游戏。
 3. 点启动，等加载完成即可进游戏。
 
-![iPad 实机：星露谷在 NX2apple 中正常启动](https://aka.doubaocdn.com/s/CzFI2UXfJ9)
+![iPad 实机：星露谷在 NX2apple 中正常启动](https://aka.doubaocdn.com/s/q2kq5lVTNj)
 
 ---
 
@@ -220,8 +220,8 @@ AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用
 
 | 文件 | 大小 | 从哪来 |
 | --- | --- | --- |
-| `NX2Apple-windows-x64.zip` | 219.33 MB | 原作者仓库 Releases |
-| `Metal_Developer_Tools*Windows.exe` | 323.82 MB | Apple 开发者下载页 |
+| `NX2Apple-windows-x64.zip` | 219 MB | 原作者仓库 Releases |
+| `Metal_Developer_Tools*Windows.exe` | 324 MB | Apple 开发者下载页 |
 | Impactor 安装包 | 视版本 | Impactor 仓库 Releases |
 | `prod.keys` | 几 KB | 自备（合法来源导出） |
 | `lzo2.dll`（可选，报 LZO 错才要） | 111 KB | conda-forge lzo 2.10 x64 |
@@ -229,5 +229,5 @@ AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用
 
 ---
 
-**最后更新：2026-12-19**
+**最后更新：2026-12-20**
 （注：部分内容由豆包工作 AI 协助整理）
