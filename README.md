@@ -2,60 +2,45 @@
 
 ![Platform](https://img.shields.io/badge/系统-Windows%2011%20%7C%20iPad-0078D6)
 ![Level](https://img.shields.io/badge/难度-零基础-brightgreen)
-![Docs](https://img.shields.io/badge/类型-图文教程-blueviolet)
-![Use](https://img.shields.io/badge/用途-个人学习-orange)
+![Type](https://img.shields.io/badge/类型-图文教程-blueviolet)
+![Stars](https://img.shields.io/github/stars/LNPANDY/NX2Apple?label=原作者仓库)
 
-> 用一台 Windows 电脑，把 iPad 变成能跑 PC 游戏（本文以《星露谷物语》为例）的掌机。全程按顺序做，不需要任何编程基础。
+> 用一台 Windows 电脑把 iPad 变成能跑 PC 游戏的掌机。本文以《星露谷物语》为例，从下载到开玩完整走一遍，不需要任何编程基础。
 
-> [!IMPORTANT]
-> 这是一个**纯文档仓库**，不放任何安装包、游戏文件或密钥。工具本体请去原作者仓库下载，本文只负责“怎么一步步做通”。
-
----
-
-## ⚠️ 免责与合规声明
-
-- 本文只讲**工具链和操作流程**，不提供、不引导获取任何游戏本体、密钥文件（prod.keys）或破解补丁。
-- 游戏请通过 Steam / GOG 等正规渠道购买；运行所需的密钥请从你自己合法拥有的设备中导出。
-- 工具版权归原作者所有，本文不转载、不镜像、不二次分发任何安装包，全部给官方或原作者链接。
-- 整个过程仅限个人学习与研究，**禁止商用**，也请不要把本文当作售卖教程。
-- 操作有风险（重签、掉签、数据丢失），后果自负。
+> 全文感谢 GitHub 作者 **LNPANDY**（小红书账号 **@蓝_**）免费开源 **NX2apple**。
+> 仅供个人学习交流，喜欢游戏请支持正版。
 
 ---
 
-## 🙏 致谢
+## 适用环境 / 需要准备
 
-全文感谢 GitHub 作者 **LNPANDY**（小红书账号 **@蓝_**）免费开源 **NX2apple**。
-签名工具 Impactor、以及 Metal Toolchain 的官方渠道来自 Apple 开发者体系。
+**适用环境**：电脑 Windows 11；平板 iPad mini 7 / 8
 
-如果你觉得这套流程省了事，请去原作者仓库点个 Star，这是最实在的支持。
+**需要准备**：数据线（能传数据的）/ 一个邮箱 / 能打开 GitHub（打不开挂 Watt Toolkit）
 
----
-
-## ✅ 适用环境 / 需要准备
-
-| 项目 | 要求 |
+| 项目 | 说明 |
 | --- | --- |
-| 电脑 | Windows 11（本文全程在这上面操作） |
-| 平板 | iPad mini 7 / 8（系统尽量新） |
-| 数据线 | 能传输数据的 Type-C 线（只能充电的线不行） |
-| 邮箱 | 一个能收信的邮箱（建议新注册一个，别用主力 Apple ID） |
-| 网络 | 能打开 GitHub；打不开先挂 Watt Toolkit |
+| 电脑 | Windows 11 |
+| 平板 | iPad mini 7 / 8，系统尽量新 |
+| 数据线 | Type-C，能传数据（只能充电的线识别不到设备） |
+| 邮箱 | 建议新注册一个，专门用来签 App |
+| 网络 | 需要联网签名；GitHub 打不开先用 Watt Toolkit |
 
 ---
 
-## 🗺️ 全流程速览
+## 全流程速览
 
 | 步骤 | 干什么 | 做完之后 |
 | --- | --- | --- |
 | 1 | 安装 NX2apple | 拿到免安装程序 |
 | 2 | 环境配置 | 依赖装好，Metal Toolchain 单独处理 |
-| 3 | 准备游戏文件 | 游戏包存进电脑 |
-| 4 | 准备密钥（prod.keys） | 密钥到手（自备合法来源） |
-| 5 | 准备签名工具 Impactor | 登录成功 |
+| 3 | 下载游戏 | 游戏包存进电脑 |
+| 4 | 准备密钥 .prod | 密钥到手 |
+| 5 | 准备签名工具 | Impactor 登录成功 |
 | 6 | 构建并导入 | iPad 桌面出现图标 |
-| 7 | 配置 NX2apple App | App 能正常打开 |
+| 7 | 配置 NX2apple App | 能正常打开 |
 | 8 | 导入游戏文件夹 | 游戏就位 |
-| 9 | 启动游戏 | 开玩 |
+| 9 | 星露谷启动 | 开玩 |
 
 ---
 
@@ -63,30 +48,32 @@
 
 - [1. 安装 NX2apple](#1-安装-nx2apple)
 - [2. 环境配置](#2-环境配置)
-- [3. 准备游戏文件](#3-准备游戏文件)
+- [3. 下载游戏](#3-下载游戏)
 - [4. 准备密钥](#4-准备密钥)
-- [5. 准备签名工具 Impactor](#5-准备签名工具-impactor)
+- [5. 准备签名工具](#5-准备签名工具)
 - [6. 构建并导入](#6-构建并导入)
 - [7. 配置 NX2apple App](#7-配置-nx2apple-app)
 - [8. 导入游戏文件夹](#8-导入游戏文件夹)
 - [9. 启动游戏](#9-启动游戏)
 - [常见坑速查](#常见坑速查)
-- [FAQ / 排错](#faq--排错)
-- [更新日志](#更新日志)
+- [附录 A：全部链接汇总](#附录-a全部链接汇总)
+- [附录 B：需要自备的文件清单](#附录-b需要自备的文件清单)
+- [排错手册](docs/faq.md)
+- [更新日志](CHANGELOG.md)
 
 ---
 
 ## 1. 安装 NX2apple
 
-1. 打开原作者仓库，在 Releases 里下载 Windows 版压缩包 `NX2Apple-windows-x64.zip`（约 219 MB）。
-2. 解压到你喜欢的目录，比如 `E:\NX2Apple`。
-3. 双击运行，看到主界面就算装好了。
+1. 打开原作者仓库 **https://github.com/LNPANDY/NX2Apple**，在 Releases 里下载 `NX2Apple-windows-x64.zip`（约 219.33 MB）。
+2. 官网在这：**https://lnpandy.github.io/NX2Apple/**，页面上的 **Windows (x64)** 就是下载入口。
+3. 解压到固定目录，比如 `E:\NX2Apple`（路径别带中文和空格，省事）。
+4. 双击运行，能看到主界面就算装好了。
 
-![NX2Apple 官网下载入口：选 Windows (x64)](https://aka.doubaocdn.com/s/H4USeBdVkM)
+![NX2Apple 官网首页：红框处选 Windows (x64)](https://aka.doubaocdn.com/s/H4USeBdVkM)
 ![下载得到的压缩包](https://aka.doubaocdn.com/s/8ww1qQqrCp)
 
-> [!TIP]
-> GitHub 打不开是常事，先挂 Watt Toolkit 再试；浏览器缓存也清一下。
+> **提示**：GitHub 进不去是常事，先挂 Watt Toolkit（https://steampp.net）再试，顺手清一下浏览器缓存。
 
 ---
 
@@ -101,77 +88,75 @@
 
 ### Metal Toolchain 配置
 
-1. 换一个新邮箱注册一个 Apple 账号（不建议用主力 ID）。
-2. 用这个账号登录 Apple 开发者相关页面，下载 **Metal Developer Tools for Windows**（Apple 官方渠道）。
-3. 装完后回到 NX2apple，把工具目录指过去，报错消失即完成。
+1. 换一个新邮箱注册一个 Apple 账号（别用主力 ID，后面 7 天要重签一次）。
+2. 用这个账号登录 **https://developer.apple.com/download/all/**，搜 **Metal Developer Tools for Windows** 下载安装包。
+3. 装完后回到 NX2apple，点「选择 zip / 文件夹」把工具目录指过去，报错消失即完成。
 
-> [!NOTE]
-> 不想折腾新账号的话，也可以直接从 Apple 官方开发者下载页拿安装包，本文不转载、不提供任何安装包文件。
+> **提示**：网上流传的 `Metal_Developer_Tools6.2Windows.exe` 就是上面这个包的转载版。转载包体积大、来源杂，建议直接走 Apple 官方页面下载，版本还更新。
 
 ---
 
-## 3. 准备游戏文件
+## 3. 下载游戏
 
-- 用你自己**合法购买/拥有**的游戏文件，放进电脑上一个固定文件夹，记住路径。
-- 本文以《星露谷物语》为例，游戏文件夹里应该能看到游戏本体文件。
-- 本文不提供任何游戏下载地址。
+- 游戏包需要你自己准备：把合法的游戏文件放进电脑上一个固定文件夹，记住路径，后面第 8 步要整个传进 iPad。
+- 本文以《星露谷物语》为例，正版购买：**https://store.steampowered.com/app/413150/**
+- 游戏文件夹里应该能看到游戏本体文件和资源目录，不要只挑一个 exe 出来。
+
+> 本文不提供、也不指向任何游戏下载站或网盘链接，游戏文件请自行解决。
 
 ---
 
 ## 4. 准备密钥
 
-- 运行模拟层需要 `prod.keys`，请从**你自己合法拥有的设备**导出。
-- 把 `prod.keys` 放在渲染/构建时会被读取的目录（通常和游戏数据放在一起）。
-- 本文不提供、不引导获取任何密钥文件。
+- 运行需要 `prod.keys` 这个密钥文件，命名必须是 `prod.keys`。
+- 放置位置：和游戏数据一起，或 NX2apple 构建时提示的目录。
+- 密钥请从你自己合法拥有的设备中导出。
 
-> [!WARNING]
-> 任何“打包好的密钥压缩包”都不要拿来路不明的，既不合规也不安全。
+> 网上流传的 `23.5.0.zip`（约 12 KB）就是社区打包的密钥合集。这类压缩包来源不明、版本混装，既不合规也有安全风险，本文不提供下载。
 
 ---
 
-## 5. 准备签名工具 Impactor
+## 5. 准备签名工具
 
-AltStore、SideStore 也能用，本文统一用 **Impactor**，界面更简单。
+AltStore（https://altstore.io）、SideStore（https://sidestore.io）也能用，本文统一用 **Impactor**（https://github.com/khcrysalis/Impactor），界面最简单。
 
-1. 下载 Impactor 并安装/解压。
-2. 打开后先设成中文（可选）。
-3. 点“添加账号”，用第 2 步注册的 Apple 账号登录。
-4. 登录成功后会看到团队/证书信息，说明签名通道打通了。
+1. 打开 Impactor 仓库 Releases，下载 Windows 版，解压运行。
+2. 界面里先把语言设成中文（可选）。
+3. 点「添加账号」，用第 2 步注册的 Apple 账号登录。
+4. 登录成功会显示团队 / 证书信息，说明签名通道已经打通。
 
 ![Impactor 主界面：语言设置与添加账号入口](https://aka.doubaocdn.com/s/RkshRRf0eW)
-![Impactor 登录后的团队/证书信息](https://aka.doubaocdn.com/s/OYIDWSe1l3)
+![Impactor 登录后的团队 / 证书信息](https://aka.doubaocdn.com/s/OYIDWSe1l3)
 
 ### 连接设备并登录
 
-1. 用数据线把 iPad 连到电脑。
-2. iPad 上点“信任此电脑”，输入锁屏密码。
-3. Impactor 里刷新设备，能看到设备名称即连接成功。
-4. 正式登录 Apple 账号，等待证书下发。
+1. 用数据线把 iPad 连到电脑，iPad 上点「信任此电脑」，输入锁屏密码。
+2. Impactor 里刷新设备，看到设备名称即连接成功。
+3. 回到账号区正式登录 Apple 账号，等证书下发。
+4. 如果卡在登录报错，先看 [docs/faq.md](docs/faq.md) 的 Anisette / 503 一节——90% 是本机证书库问题。
 
-> [!NOTE]
-> iOS 16 以上需要在 iPad 的「设置 → 隐私与安全性 → 开发者模式」里打开开发者模式并重启。
+> **注意**：iOS 16 以上要在 iPad 的「设置 → 隐私与安全性 → 开发者模式」打开开发者模式并重启，否则装上也打不开。
 
 ---
 
 ## 6. 构建并导入
 
 1. 回到 NX2apple，进入构建页，点「导出 IPA」。
-2. 等待构建完成，得到 `NX2Apple.app`。
+2. 等构建完成，得到 `NX2Apple.app`。
 3. 把 `.app` 拖进 Impactor 的安装区域。
-4. 等进度条走完，iPad 桌面上就会出现 NX2apple 图标。
+4. 进度条走完，iPad 桌面就会出现 NX2apple 图标。
 
-![NX2Apple 构建页「导出 IPA」区域](https://aka.doubaocdn.com/s/PU4eMSH6C3)
+![NX2apple 构建页「导出 IPA」区域](https://aka.doubaocdn.com/s/PU4eMSH6C3)
 ![导出的 NX2Apple.app 文件](https://aka.doubaocdn.com/s/T9TtUf9O8s)
 ![把 app 拖进 Impactor 安装区](https://aka.doubaocdn.com/s/vpXS2Otcs0)
 
-> [!WARNING]
-> 免费 Apple 账号签的 App **7 天到期**。到期打不开就回到第 5 步重新登录、重新签一次，游戏数据不会丢。
+> **重要**：免费 Apple 账号签的 App **7 天到期**。到期打不开就回第 5 步重新登录、重新签一次，游戏存档不会丢。
 
 ---
 
 ## 7. 配置 NX2apple App
 
-第一次打开会提示“未受信任的开发者”，按顺序放行：
+第一次打开会提示「未受信任的开发者」，按顺序放行：
 
 1. 「设置 → 通用 → VPN 与设备管理」→ 信任你的开发者证书。
 2. 「设置 → 隐私与安全性 → 开发者模式」→ 打开并重启 iPad。
@@ -183,12 +168,11 @@ AltStore、SideStore 也能用，本文统一用 **Impactor**，界面更简单�
 ## 8. 导入游戏文件夹
 
 1. iPad 打开「文件」App → 进入 NX2apple 目录 → 找到 `games` / `Documents` 文件夹。
-2. 用无线传输（或数据线）把电脑上的游戏文件夹整体拷进去，保持文件夹结构不变。
+2. 用构建页的「发送游戏数据」走局域网无线传输（比数据线稳），把整个游戏文件夹拷进去，保持目录结构不变。
 
 ![构建页「发送游戏数据」与无线传输说明](https://aka.doubaocdn.com/s/jGr1V5LG0m)
 
-> [!TIP]
-> 拷贝大文件建议用局域网无线传输，比数据线稳；传完先在「文件」App 里核对文件数量。
+> **提示**：传输大文件前先关掉 iPad 的省电模式；传完在「文件」App 里核对文件数量是否对得上。
 
 ---
 
@@ -206,23 +190,42 @@ AltStore、SideStore 也能用，本文统一用 **Impactor**，界面更简单�
 
 | 现象 | 原因 | 怎么解决 |
 | --- | --- | --- |
-| Metal 安装失败 / `metal.exe not found` | 没装 Metal Toolchain | 换新邮箱注册 Apple 账号走官方下载，或直接跳过等它能跑 |
-| 账号提示无开发者权限 | 用的是普通 Apple ID 且未激活开发者能力 | 换新邮箱重新注册，或在 Xcode/开发者页面激活一次 |
-| Impactor 报 `Anisette error` | 本机证书库缺 Apple 根证书 / 网络被拦 | 见 [FAQ 排错](docs/faq.md)，重点是补装 Apple Root CA、换网络 |
-| App 打开闪退 / 桌面图标消失 | 免费证书 7 天到期 | 回第 5 步重新登录重新签 |
-| iPad 里找不到游戏 | 文件夹层级传错 | 保持游戏文件夹整体结构，别只拷散文件 |
+| `metal.exe / metallib.exe not found` | 没装 Metal Toolchain | 换新邮箱注册 Apple 账号，走官方下载安装；装完指目录 |
+| 账号无开发者权限 / 登录报 1100 | 账号没激活开发者能力 | 换新邮箱重新注册；或在 Apple 开发者页面激活一次 |
+| `Anisette error` / `HTTP 503` | 本机证书库缺 Apple 根证书 | 装 `Apple Root CA`（指纹 611E5B66…DF6C60），详见 FAQ |
+| 构建报 `LZO1X decoding needs liblzo2` | 缺 `lzo2.dll` | 放一个 64 位 `lzo2.dll` 到程序目录，详见 FAQ |
+| App 打不开 / 图标消失 | 免费证书 7 天到期 | 回第 5 步重新签 |
+| iPad 里找不到游戏 | 文件夹层级传错 | 保持游戏文件夹整体结构 |
 
 ---
 
-## FAQ / 排错
+## 附录 A：全部链接汇总
 
-更细的排错（Anisette 报错、HTTP 503、LZO 报错、证书链问题）整理在 **[docs/faq.md](docs/faq.md)**。
+| 用途 | 链接 |
+| --- | --- |
+| NX2apple 原作者仓库 | https://github.com/LNPANDY/NX2Apple |
+| NX2apple 官网 | https://lnpandy.github.io/NX2Apple/ |
+| 原作者小红书 | 小红书搜 **@蓝_** |
+| Impactor（签名工具） | https://github.com/khcrysalis/Impactor |
+| AltStore（备选签名） | https://altstore.io |
+| SideStore（备选签名） | https://sidestore.io |
+| Watt Toolkit（GitHub 加速） | https://steampp.net |
+| Metal Developer Tools（Apple 官方） | https://developer.apple.com/download/all/ |
+| Apple Root CA 根证书 | https://images.apple.com/appleca/AppleIncRootCertificate.cer |
+| 星露谷物语（Steam 正版） | https://store.steampowered.com/app/413150/ |
 
 ---
 
-## 更新日志
+## 附录 B：需要自备的文件清单
 
-见 **[CHANGELOG.md](CHANGELOG.md)**。
+| 文件 | 大小 | 从哪来 |
+| --- | --- | --- |
+| `NX2Apple-windows-x64.zip` | 219.33 MB | 原作者仓库 Releases |
+| `Metal_Developer_Tools*Windows.exe` | 323.82 MB | Apple 开发者下载页 |
+| Impactor 安装包 | 视版本 | Impactor 仓库 Releases |
+| `prod.keys` | 几 KB | 自备（合法来源导出） |
+| `lzo2.dll`（可选，报 LZO 错才要） | 111 KB | conda-forge lzo 2.10 x64 |
+| 游戏本体文件夹 | 视游戏 | 自备正版文件 |
 
 ---
 
